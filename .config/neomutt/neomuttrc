@@ -1,0 +1,12 @@
+# vim: filetype=neomuttrc
+# Personal neomutt config. NeoMutt reads this file before ~/.config/mutt/muttrc,
+# so we source the mutt-wizard generated config first and add tweaks on top.
+# The mutt-wizard files (muttrc, accounts/, mailcap) stay in ~/.config/mutt
+# because `mw` writes to those hard-coded paths.
+source ~/.config/mutt/muttrc
+
+# Open URLs in the current message / attachment with urlview (Ctrl-b)
+# pipe_decode is enabled temporarily so urlview sees decoded text; otherwise
+# quoted-printable soft line breaks split long URLs.
+macro index,pager \cb "<enter-command>set my_pipe_decode=\$pipe_decode pipe_decode<enter><pipe-message> urlview<enter><enter-command>set pipe_decode=\$my_pipe_decode; unset my_pipe_decode<enter>" "open URLs in message"
+macro attach,compose \cb "<enter-command>set my_pipe_decode=\$pipe_decode pipe_decode<enter><pipe-entry> urlview<enter><enter-command>set pipe_decode=\$my_pipe_decode; unset my_pipe_decode<enter>" "open URLs in attachment"

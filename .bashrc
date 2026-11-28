@@ -243,8 +243,10 @@ else
   fi
 fi
 
-# Set the default browser - prefer libre stuff.
-if [ -x "$(command -v librewolf)" ]; then
+# Set the default browser - prefer brave, then libre stuff.
+if [ -x "$(command -v brave)" ]; then
+  export BROWSER="brave"
+elif [ -x "$(command -v librewolf)" ]; then
   export BROWSER="librewolf"
 elif [ -x "$(command -v firefox)" ]; then
   export BROWSER="firefox"
